@@ -1,0 +1,4 @@
+blocksim-env/
+__pycache__/
+*.pyc
+*.xlsx

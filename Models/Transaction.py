@@ -59,6 +59,9 @@ class LightTransaction():
             tx.to= random.choice (p.NODES).id
             tx.size= random.expovariate(1/p.Tsize)
             tx.fee= random.expovariate(1/p.Tfee)
+            tx.timestamp= i  # records arrival order, needed for FIFO ordering
+
+            pool += [tx]
 
             pool += [tx]
 
@@ -74,7 +77,14 @@ class LightTransaction():
         blocksize = p.Bsize
         pool= LightTransaction.pending_transactions
 
-        pool = sorted(pool, key=lambda x: x.fee, reverse=True) # sort pending transactions in the pool based on the gasPrice value
+        # toggle between fee-priority (default) and FIFO ordering
+        if p.Ordering == "FIFO":
+            pool = sorted(pool, key=lambda x: x.timestamp)
+        else:
+            pool = sorted(pool, key=lambda x: x.fee, reverse=True) # sort pending transactions in the pool based on the gasPrice value
+
+        print(f"Transaction ordering mode: {p.Ordering}")  # prints active mode for each block
+        print(f"First 3 transactions in queue: {[round(tx.fee,5) for tx in pool[:3]]}")
 
         while count < len(pool):
                 if  (blocksize >= pool[count].size):
@@ -84,6 +94,7 @@ class LightTransaction():
                 count+=1
 
         return transactions, size
+
 
 class FullTransaction():
 

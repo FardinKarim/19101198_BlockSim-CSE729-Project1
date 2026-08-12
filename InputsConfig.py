@@ -7,7 +7,7 @@ class InputsConfig:
     2 : Ethereum model
         3 : AppendableBlock model
     """
-    model = 3
+    model = 1
 
     ''' Input configurations for the base model '''
     if model == 0:
@@ -42,13 +42,36 @@ class InputsConfig:
     if model == 1:
         ''' Block Parameters '''
         Binterval = 600  # Average time (in seconds)for creating a block in the blockchain
+        # Binterval = 20
+        # Binterval = 40
+        # Binterval = 80
+        # Binterval = 160
+        # Binterval = 320
         Bsize = 1.0  # The block size in MB
         Bdelay = 0.42  # average block propogation delay in seconds, #Ref: https://bitslog.wordpress.com/2016/04/28/uncle-mining-an-ethereum-consensus-protocol-flaw/
         Breward = 12.5  # Reward for mining a block
-
+        # HalvingInterval = 20  # number of blocks between each halving
+        # HalvingInterval = 40  # number of blocks between each halving
+        # HalvingInterval = 60  # number of blocks between each halving
+        HalvingInterval = 80  # number of blocks between each halving
+       
+          
         ''' Transaction Parameters '''
         hasTrans = True  # True/False to enable/disable transactions in the simulator
         Ttechnique = "Light"  # Full/Light to specify the way of modelling transactions
+
+        ''' Transaction Ordering Toggle '''
+        print("Select transaction ordering mode:")
+        print("1 = Fee-Priority (default)")
+        print("2 = FIFO")
+        choice = input("Enter 1 or 2: ")
+
+        if choice == "2":
+            Ordering = "FIFO"
+        else:
+            Ordering = "FeePriority"
+
+        print(f"Ordering mode selected: {Ordering}") 
         Tn = 10  # The rate of the number of transactions to be created per second
         # The average transaction propagation delay in seconds (Only if Full technique is used)
         Tdelay = 5.1
@@ -57,15 +80,28 @@ class InputsConfig:
 
         ''' Node Parameters '''
         Nn = 3  # the total number of nodes in the network
+        # Nn = 6  # the total number of nodes in the network
+        # Nn = 9  # the total number of nodes in the network
+        # Nn = 12  # the total number of nodes in the network
+        # Nn = 15 # the total number of nodes in the network
+        # Nn = 18  # the total number of nodes in the network
+        # Nn = 21  # the total number of nodes in the network
         NODES = []
         from Models.Bitcoin.Node import Node
         # here as an example we define three nodes by assigning a unique id for each one + % of hash (computing) power
-        NODES = [Node(id=0, hashPower=50), Node(
-            id=1, hashPower=20), Node(id=2, hashPower=30)]
+        NODES = [
+    Node(id=0, hashPower=50), Node(id=1, hashPower=20), Node(id=2, hashPower=30),
+    # Node(id=3, hashPower=70), Node(id=4, hashPower=50), Node(id=5, hashPower=10),
+    # Node(id=6, hashPower=40), Node(id=7, hashPower=30), Node(id=8, hashPower=35),
+    # Node(id=9, hashPower=12), Node(id=10, hashPower=35), Node(id=11, hashPower=67),
+    # Node(id=12, hashPower=39), Node(id=13, hashPower=22), Node(id=14, hashPower=90),
+    # Node(id=15, hashPower=74), Node(id=16, hashPower=59), Node(id=17, hashPower=15),
+    # Node(id=18, hashPower=45), Node(id=19, hashPower=28), Node(id=20, hashPower=58)
+]
 
         ''' Simulation Parameters '''
-        simTime = 10000  # the simulation length (in seconds)
-        Runs = 2  # Number of simulation runs
+        simTime = 60000  # up from 10000  # the simulation length (in seconds)
+        Runs = 10  # Number of simulation runs
 
     ''' Input configurations for Ethereum model '''
     if model == 2:
